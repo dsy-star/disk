@@ -1,6 +1,6 @@
-# 仿百度网盘系统
+# 跨平台网盘系统
 
-基于 Qt 和 MySQL 的 C/S 架构文件存储与分享系统，包含服务端和客户端两部分。
+基于 Qt、C++17 和 MySQL 的 C/S 架构文件存储与分享系统，包含 Windows Qt 客户端和 Linux 服务端。
 
 ---
 
@@ -8,14 +8,15 @@
 
 ```
 Project/
-├── 2026-3-21-server/          # 服务端
+├── server/                     # Linux 服务端
 │   ├── main.cpp
-│   ├── packdef.h               # 通信协议定义
-│   ├── Kernel/                 # 业务逻辑核心
-│   ├── netWork/                # TCP 网络通信模块
-│   └── CMySQL/                 # MySQL 数据库操作模块
+│   ├── Makefile
+│   ├── packdef.h/.cpp           # 跨平台通信协议与编解码
+│   ├── kernel.cpp/.h            # 业务逻辑核心
+│   ├── tcpnet.cpp/.h            # POSIX Socket + select 网络层
+│   └── init_database.sql        # 9-19disk 初始化脚本
 │
-└── 2026-3-29-client/          # 客户端
+└── client/                     # Windows Qt 客户端
     ├── main.cpp
     ├── mainwindow.cpp/.h/.ui   # 主窗口（文件管理）
     ├── login.cpp/.h/.ui        # 登录窗口
@@ -34,7 +35,7 @@ Project/
 - **开发框架**: Qt 5.15 (Widgets / QCoreApplication)
 - **编程语言**: C++17
 - **数据库**: MySQL
-- **网络通信**: 自定义 TCP 协议（Winsock2）
+- **网络通信**: 自定义 TCP 协议（Linux POSIX Socket / Qt QTcpSocket）
 - **文件校验**: MD5
 
 ---
@@ -94,24 +95,45 @@ Project/
 
 ## 运行环境
 
-- Windows 系统
-- Qt 5.15.2 (MinGW 64-bit)
-- MySQL 数据库服务
+- **服务端**: Linux、g++、C++17、MySQL Client、pthread
+- **客户端**: Windows、Qt 5.15.2、MinGW 64-bit
+- **数据库**: MySQL 5.7 或更高版本
 
 ---
 
 ## 使用说明
 
-### 服务端配置
-1. 启动 MySQL 数据库，创建名为 `3-22disk` 的数据库
-2. 导入数据表结构（user, file, user_file, user_shared）
-3. 修改 `kernel.cpp` 中的数据库连接信息（IP、用户名、密码）
-4. 编译运行服务端程序，默认监听端口 `8899`
+### Linux 服务端
 
-### 客户端使用
-1. 编译运行客户端程序
-2. 在登录界面输入账号密码，或点击注册新账号
-3. 登录成功后进入主界面，可进行文件上传、下载、分享等操作
+1. 在 Linux 上启动 MySQL，并确认 `root` 账号密码与 `server/kernel.cpp` 中的配置一致。
+2. 初始化数据库：
+
+   ```bash
+   cd server
+   mysql -u root -p < init_database.sql
+   ```
+
+   服务端默认连接数据库 `9-19disk`，监听 `0.0.0.0:8899`。
+3. 编译并启动：
+
+   ```bash
+   make
+   ./myserver
+   ```
+
+4. 服务端文件默认保存到 `server/data/user-files`，可通过 `NETDISK_STORAGE_PATH` 修改。
+
+### Windows Qt 客户端
+
+1. 用 Qt Creator 打开 `client/3-29client.pro`，执行 **Run qmake** 后重新构建。
+2. 默认连接 `127.0.0.1:8899`。连接远程 Linux 服务端时，在 Qt Creator 的运行环境中设置：
+
+   ```text
+   NETDISK_SERVER_IP=Linux服务器IP
+   NETDISK_SERVER_PORT=8899
+   ```
+
+3. 在登录界面输入账号密码，或注册新账号。
 
 ---
 
@@ -119,7 +141,7 @@ Project/
 
 ### 服务端模块
 - **Kernel**: 单例模式业务核心，处理所有客户端请求
-- **TCPNet**: 基于 Select 模型的多线程 TCP 网络服务
+- **TCPNet**: 服务端使用 POSIX Socket、`select` 和线程；客户端使用 Qt `QTcpSocket`
 - **CMysql**: MySQL 数据库连接与操作封装
 
 ### 客户端模块
@@ -131,4 +153,4 @@ Project/
 
 ## 作者
 
-本项目为 Qt 课程学习项目，完成于 2026 年 3 月。
+本项目为 Qt 课程学习项目，已完成 Windows 客户端与 Linux 服务端的跨平台迁移。

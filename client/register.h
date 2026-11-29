@@ -3,8 +3,9 @@
 
 #include <QWidget>
 #include "packdef.h"
-#include "./Kernel/IKernel.h"
-#include <QMessageBox>
+#include "./Kernel/kernel.h"
+#include "QMessageBox"
+#include <QString>
 
 namespace Ui {
 class Register;
@@ -15,11 +16,11 @@ class Register : public QWidget
     Q_OBJECT
 
 public:
-    explicit Register(IKernel* pKernel, QWidget *parent = nullptr);
+    explicit Register(IKernel* pKernel,QWidget *parent = nullptr);
     ~Register();
 
 private slots:
-    void on_pushButton_3_clicked();
+    void on_registerbtn_clicked();
 
 private:
     Ui::Register *ui;

@@ -20,7 +20,7 @@ public:
     MD5(const string &str);  
     MD5(ifstream &in);  
     void update(const void *input, size_t length);  
-    void update(const string &str);
+    void update(const string &str);  
     void update(ifstream &in);
     const ::byte* digest();
     string toString();  
@@ -38,7 +38,7 @@ private:
     MD5& operator=(const MD5&);  
 private:  
     ulong _state[4];    /* state (ABCD) */  
-    ulong _count[2];    /* number of bits, modulo 2^64 (low-order word first) */  
+    ulong _count[2];    /* number of bits, modulo 2^64 (low-order word first) */
     ::byte _buffer[64];   /* input buffer */
     ::byte _digest[16];   /* message digest */
     bool _finished;     /* calculate finished ? */  

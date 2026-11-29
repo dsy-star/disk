@@ -1,6 +1,6 @@
 HEADERS += \
     $$PWD/IKernel.h \
-    $$PWD/Kernel.h
+    $$PWD/kernel.h
 
 SOURCES += \
-    $$PWD/Kernel.cpp
+    $$PWD/kernel.cpp

@@ -1,53 +1,53 @@
 #include "login.h"
 #include "ui_login.h"
+#include <cstdio>
 
-Login::Login(IKernel* pKernel, QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::Login)
+login::login(IKernel* pKernel, QWidget* parent)
+    : QWidget(parent),
+      ui(new Ui::login),
+      m_pKernel(pKernel)
 {
     ui->setupUi(this);
-    m_pKernel = pKernel;
+    connect(static_cast<Kernel*>(m_pKernel), &Kernel::RegisterRs,
+            this, &login::RegisterRs, Qt::QueuedConnection);
 }
 
-Login::~Login()
+login::~login()
 {
     delete ui;
 }
 
-void Login::on_pushButton_clicked()
+void login::on_loginbtn_clicked()
 {
-    //采集页面上的信息
-    QString UserName = ui->lineEdit->text();
-    QString PassWord = ui->lineEdit_2->text();
-    //封装成STRU_LOGIN_RQ形式的信息
-    STRU_LOGIN_RQ slr;
-    strcpy(slr.szName,UserName.toStdString().c_str());
-    strcpy(slr.szPassword,PassWord.toStdString().c_str());
-    //发送到服务器
-    m_pKernel->SendData((char*)&slr,sizeof(slr));
-}
+    STRU_LOGIN_RQ request;
+    const QByteArray userName = ui->username->text().toUtf8();
+    const QByteArray password = ui->userpwd->text().toUtf8();
+    std::snprintf(request.szName, MAX_SIZE, "%s", userName.constData());
+    std::snprintf(request.szPassword, MAX_SIZE, "%s", password.constData());
 
-
-void Login::on_pushButton_2_clicked()
-{
-    //创建register窗口  kernel传输
-    m_pRegister = new Register(m_pKernel);
-    //隐藏自己
-    this->hide();
-    //显示register
-    m_pRegister->show();
-}
-
-void Login::RegisterRs(const char *szbuf)
-{
-    STRU_REGISTER_RS* srr = (STRU_REGISTER_RS*)szbuf;
-    if(srr->szResult == _register_res_failed){
-        QMessageBox::critical(this,"提示","用户名已存在或该电话号已被注册，请重新输入");
-    }else{
-        QMessageBox::information(this,"提示","注册成功，请返回继续登录");
-        m_pRegister->hide();
-        this->show();
+    PacketBuffer payload;
+    if (!NetProtocol::EncodePayload(request, payload) ||
+        !m_pKernel->SendPacket(_default_protocol_login_rq, payload)) {
+        QMessageBox::warning(this, "登录结果", "无法发送登录请求");
     }
-
 }
 
+void login::RegisterRs(QByteArray payload)
+{
+    STRU_REGISTER_RS response;
+    if (!NetProtocol::DecodePayload(PacketBuffer(payload.begin(), payload.end()), response)) return;
+    if (response.szResult == _register_res_failed) {
+        QMessageBox::information(this, "提示", "用户名已被注册！");
+    } else {
+        QMessageBox::information(this, "提示", "注册成功！");
+        if (m_Register) m_Register->hide();
+        show();
+    }
+}
+
+void login::on_registerbtn_clicked()
+{
+    if (!m_Register) m_Register = new Register(m_pKernel);
+    hide();
+    m_Register->show();
+}

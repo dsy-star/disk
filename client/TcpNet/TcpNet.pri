@@ -1,8 +1,6 @@
 HEADERS += \
     $$PWD/INet.h \
-    $$PWD/tcpnet.h
-
+    $$PWD/clientclass.h
 
 SOURCES += \
-    $$PWD/tcpnet.cpp
-
+    $$PWD/clientclass.cpp

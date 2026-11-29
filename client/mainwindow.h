@@ -2,68 +2,63 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "./Kernel/Kernel.h"
-#include "./MD5/md5.h"
-#include "login.h"
-#include <QMessageBox>
-#include <QFileDialog>
-#include <QDebug>
 #include <QDateTime>
+#include <QFileDialog>
+#include <QMessageBox>
+#include <QDebug>
+#include <list>
+#include <string>
+#include "login.h"
+#include "Kernel/kernel.h"
+#include "MD5/md5.h"
 #include "dialog.h"
-#include <QInputDialog>
 
 QT_BEGIN_NAMESPACE
-namespace Ui {
-class MainWindow;
-}
+namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
-struct uploadFileInfo{
+struct UploadFileInfo {
     char szFilePath[FILE_PATH];
     char szFileUploadTime[MAX_SIZE];
-    char szFileMD5[MAX_SIZE];
     long long m_szFileSize;
-    long long m_pos;   //偏移量
+    long long m_pos;
+    char szFileMD5[MAX_SIZE];
 };
 
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
-
 public:
-    MainWindow(QWidget *parent = nullptr);
+    explicit MainWindow(QWidget* parent = nullptr);
     ~MainWindow();
-    void showEvent(QShowEvent *event);
+    void showEvent(QShowEvent* event) override;
+    std::string fileDigest(const std::string& file);
 
 private slots:
-    void LoginRs(const char* szbuf);
-    void GetFileListRs(const char* szbuf);
+    void LoginRs(QByteArray payload);
+    void GetFileListRs(QByteArray payload);
+    void UploadFileInfoRs(QByteArray payload);
+    void Select(QByteArray payload);
+    void SharedLinkRs(QByteArray payload);
+    void GetLinkRs(QByteArray payload);
+    void DownloadFile(QByteArray payload);
+
     void on_action_triggered();
-    void UploadFileInfoRs(const char* szbuf);
-    void SelectFileRs(const char* szbuf);
-    void SharedLinkRs(const char* szbuf);
-    void GetLinkRs(const char* szbuf);
-    void DownloadFileRs(const char* szbuf);
-
     void on_select_clicked();
-
-    void on_delete_2_clicked();
-
-    void on_sharelink_triggered();
-
-    void on_getlink_triggered();
-
+    void on_Delete_clicked();
+    void on_action_3_triggered();
     void on_action_4_triggered();
+    void on_action_2_triggered();
 
 private:
-    Ui::MainWindow *ui;
-    Kernel* m_pKernel;
-    Login* m_pLogin;
-    long long Id;
-    std::list<uploadFileInfo*>m_lstUploadFileInfo;
-    Dialog* m_pDialog;
-    string filePath;
+    Ui::MainWindow* ui;
+    IKernel* m_pKernel;
+    login* m_pLogin;
+    long long Id = 0;
+    std::list<UploadFileInfo*> m_lstUploadFileInfo;
+    Dialog* m_pDialog = nullptr;
+    std::string filepath;
     long long m_pos = 0;
-
 };
+
 #endif // MAINWINDOW_H

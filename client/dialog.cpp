@@ -15,6 +15,6 @@ Dialog::~Dialog()
 
 void Dialog::on_buttonBox_accepted()
 {
-    m_code = ui->lineEdit->text().toStdString();
+    m_pCode = ui->lineEdit->text().toStdString();
 }
 

@@ -1,12 +1,15 @@
 #include "register.h"
 #include "ui_register.h"
+#include <cstdio>
 
-Register::Register(IKernel* pKernel, QWidget *parent)
-    : QWidget(parent)
-    , ui(new Ui::Register)
+Register::Register(IKernel* pKernel, QWidget* parent)
+    : QWidget(parent),
+      ui(new Ui::Register),
+      m_pKernel(pKernel)
 {
     ui->setupUi(this);
-    m_pKernel = pKernel;
+    setWindowTitle("注册");
+    setWindowIcon(QIcon(":/cs2.jpg"));
 }
 
 Register::~Register()
@@ -14,48 +17,48 @@ Register::~Register()
     delete ui;
 }
 
-void Register::on_pushButton_3_clicked()
+void Register::on_registerbtn_clicked()
 {
-    QString UserName = ui->lineEdit->text();
-    QString PassWord = ui->lineEdit_2->text();
-    QString Tel = ui->lineEdit_3->text();
-    //封装成STRU_REGISTER_RQ形式的信息
-    STRU_REGISTER_RQ srr;
-    strcpy(srr.szName,UserName.toStdString().c_str());
-    strcpy(srr.szPassword,PassWord.toStdString().c_str());
-    srr.szTel=Tel.toLongLong();
-    //格式校验
-    bool A = false, a = false, Num = false;
-    for(int i = 0;i < PassWord.size();i++){
-        if(PassWord[i] >= '0' && PassWord[i] <= '9'){
-            //存在数字
-            Num = true;
-        }else if(PassWord[i] > 'a' && PassWord[i] < 'z'){
-            //存在小写字母
-            a = true;
-        }else if(PassWord[i] > 'A' && PassWord[i] < 'Z'){
-            //存在大写字母
-            A = true;
-        }
-    }
-    if(!(A && a && Num)){
-        QMessageBox::warning(this,"","请输入合法的密码");
-        ui->lineEdit_2->clear();
-        ui->lineEdit_2->setFocus();
+    const QString userName = ui->username->text();
+    const QString password = ui->userpwd->text();
+    const QString phone = ui->userPhone->text();
+
+    if (userName.isEmpty()) {
+        QMessageBox::warning(this, "", "用户名不可以为空");
+        ui->username->setFocus();
         return;
     }
 
-    //判断密码
-    if(Tel.toLongLong() < 10000000000 || Tel.toLongLong() > 99999999999){
-        QMessageBox::warning(this,"","请输入合法的电话号");
-        ui->lineEdit_3->clear();
-        ui->lineEdit_3->setFocus();
+    bool hasUpper = false, hasLower = false, hasNumber = false;
+    for (const QChar ch : password) {
+        if (ch.isDigit()) hasNumber = true;
+        else if (ch.isLower()) hasLower = true;
+        else if (ch.isUpper()) hasUpper = true;
+    }
+    if (!(hasUpper && hasLower && hasNumber)) {
+        QMessageBox::warning(this, "", "请输入合法的密码：包括大写字母A-Z,小写字母a-z，数字1-9");
+        ui->userpwd->setFocus();
         return;
-
     }
 
-    //发送到服务器
-    m_pKernel->SendData((char*)&srr,sizeof(srr));
+    bool ok = false;
+    const long long phoneNumber = phone.toLongLong(&ok);
+    if (!ok || phoneNumber < 10000000000LL || phoneNumber > 99999999999LL) {
+        QMessageBox::warning(this, "", "请输入合法的电话：电话号码为11位");
+        ui->userPhone->setFocus();
+        return;
+    }
 
+    STRU_REGISTER_RQ request;
+    const QByteArray userNameBytes = userName.toUtf8();
+    const QByteArray passwordBytes = password.toUtf8();
+    std::snprintf(request.szName, MAX_SIZE, "%s", userNameBytes.constData());
+    std::snprintf(request.szPassword, MAX_SIZE, "%s", passwordBytes.constData());
+    request.szTel = phoneNumber;
+
+    PacketBuffer payload;
+    if (!NetProtocol::EncodePayload(request, payload) ||
+        !m_pKernel->SendPacket(_default_protocol_register_rq, payload)) {
+        QMessageBox::warning(this, "注册结果", "无法发送注册请求");
+    }
 }
-

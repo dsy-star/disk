@@ -3,33 +3,29 @@
 
 #include <QWidget>
 #include "packdef.h"
-#include "./Kernel/IKernel.h"
+#include "./Kernel/kernel.h"
+#include <QMessageBox>
+#include <QString>
 #include "register.h"
 
+namespace Ui { class login; }
 
-namespace Ui {
-class Login;
-}
-
-class Login : public QWidget
+class login : public QWidget
 {
     Q_OBJECT
-
 public:
-    explicit Login(IKernel* pKernel, QWidget *parent = nullptr);
-    ~Login();
+    explicit login(IKernel* pKernel, QWidget* parent = nullptr);
+    ~login();
 
 private slots:
-    void on_pushButton_clicked();
-
-    void on_pushButton_2_clicked();
-public slots:
-    void RegisterRs(const char* szbuf);
+    void on_loginbtn_clicked();
+    void RegisterRs(QByteArray payload);
+    void on_registerbtn_clicked();
 
 private:
-    Ui::Login *ui;
+    Ui::login* ui;
     IKernel* m_pKernel;
-    Register* m_pRegister;
+    Register* m_Register = nullptr;
 };
 
 #endif // LOGIN_H

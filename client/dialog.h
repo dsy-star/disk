@@ -2,8 +2,7 @@
 #define DIALOG_H
 
 #include <QDialog>
-#include <string>
-using namespace std;
+
 namespace Ui {
 class Dialog;
 }
@@ -17,7 +16,7 @@ public:
     ~Dialog();
 
 public:
-    string m_code;
+    std::string m_pCode;
 private slots:
     void on_buttonBox_accepted();
 

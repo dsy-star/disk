@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>320</width>
-    <height>509</height>
+    <width>789</width>
+    <height>497</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -15,37 +15,38 @@
   </property>
   <property name="styleSheet">
    <string notr="true">QWidget#Register{
-border:none;
-background-color: rgb(255, 255, 255);
+	background-color: rgb(255, 255, 255);
 }
 QFrame#frame{
-border-image: url(:/230025FNkXD.jpg);
+	border-image: url(:/195929NKVOj.jpg);
 }
 #frame_2{
-background-color: rgba(171, 171, 171, 120);
+	border-radius:10px;
+	background-color: rgba(214, 214, 214, 175);
 }
-QLineEdit{
-border:none;
-background-color: rgba(255, 255,255,150);
+QLineEdit{	
+	font: 12pt &quot;宋体&quot;;
+	border:none;
+	border-radius:5px;
+	background-color: rgba(169, 169, 169, 175);
 }
 QPushButton{
-border:none;
-border-radius:10px;
-background-color: rgba(255, 255, 255,70);
-color: rgb(0, 0, 0);
+	font: 20pt &quot;楷体&quot;;
+	border:none;
+	border-radius:10px;
+	background-color: rgba(255, 255, 255, 175);
 }
 QLabel{
-color: rgb(0, 0, 0);
+	font: 20pt &quot;楷体&quot;;
+	border:none;
 }
-QPushButton:hover{
-	background-color: rgba(255, 255, 255,120);
-	background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:0, stop:0 rgba(132, 94, 194, 255), stop:1 rgba(255, 255, 255, 255));
-
+QPushButton:hover{/*指针悬停*/
+	background-color: rgb(118, 118, 118);	
+	background-color: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, stop:0 rgba(94, 156, 255, 220), stop:1 rgba(255, 255, 255, 255));
 }
-QPushButton:pressed{
-background-color: rgba(177,177,170,255);
-}
-</string>
+QPushButton:pressed{/*点击*/
+	background-color: rgb(253, 253, 253);
+}</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
    <property name="leftMargin">
@@ -62,9 +63,6 @@ background-color: rgba(177,177,170,255);
    </property>
    <item row="0" column="0">
     <widget class="QFrame" name="frame">
-     <property name="styleSheet">
-      <string notr="true"/>
-     </property>
      <property name="frameShape">
       <enum>QFrame::StyledPanel</enum>
      </property>
@@ -72,34 +70,43 @@ background-color: rgba(177,177,170,255);
       <enum>QFrame::Raised</enum>
      </property>
      <layout class="QGridLayout" name="gridLayout_4">
-      <item row="1" column="0">
-       <spacer name="horizontalSpacer">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+      <item row="0" column="1">
+       <spacer name="verticalSpacer">
         <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+         <enum>Qt::Vertical</enum>
         </property>
         <property name="sizeType">
          <enum>QSizePolicy::Maximum</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
-          <width>370</width>
-          <height>100</height>
+          <width>20</width>
+          <height>200</height>
          </size>
         </property>
        </spacer>
       </item>
       <item row="1" column="2">
-       <spacer name="horizontalSpacer_3">
+       <spacer name="horizontalSpacer_2">
         <property name="orientation">
          <enum>Qt::Horizontal</enum>
         </property>
-        <property name="sizeType">
-         <enum>QSizePolicy::Maximum</enum>
-        </property>
         <property name="sizeHint" stdset="0">
          <size>
-          <width>80</width>
-          <height>100</height>
+          <width>40</width>
+          <height>20</height>
          </size>
         </property>
        </spacer>
@@ -115,23 +122,20 @@ background-color: rgba(177,177,170,255);
         <property name="sizeHint" stdset="0">
          <size>
           <width>20</width>
-          <height>60</height>
+          <height>200</height>
          </size>
         </property>
        </spacer>
       </item>
-      <item row="0" column="1">
-       <spacer name="verticalSpacer">
+      <item row="1" column="0">
+       <spacer name="horizontalSpacer">
         <property name="orientation">
-         <enum>Qt::Vertical</enum>
-        </property>
-        <property name="sizeType">
-         <enum>QSizePolicy::Maximum</enum>
+         <enum>Qt::Horizontal</enum>
         </property>
         <property name="sizeHint" stdset="0">
          <size>
-          <width>20</width>
-          <height>225</height>
+          <width>40</width>
+          <height>20</height>
          </size>
         </property>
        </spacer>
@@ -146,7 +150,7 @@ background-color: rgba(177,177,170,255);
         </property>
         <property name="minimumSize">
          <size>
-          <width>300</width>
+          <width>400</width>
           <height>200</height>
          </size>
         </property>
@@ -158,43 +162,19 @@ background-color: rgba(177,177,170,255);
         </property>
         <layout class="QGridLayout" name="gridLayout_3">
          <property name="leftMargin">
-          <number>30</number>
+          <number>50</number>
          </property>
          <property name="topMargin">
           <number>20</number>
          </property>
          <property name="rightMargin">
-          <number>30</number>
+          <number>50</number>
          </property>
          <property name="bottomMargin">
           <number>20</number>
          </property>
-         <property name="horizontalSpacing">
-          <number>4</number>
-         </property>
          <item row="0" column="0">
           <layout class="QGridLayout" name="gridLayout_2">
-           <item row="2" column="0">
-            <layout class="QHBoxLayout" name="horizontalLayout_3">
-             <item>
-              <widget class="QLabel" name="label_3">
-               <property name="text">
-                <string>电  话：</string>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLineEdit" name="lineEdit_3">
-               <property name="echoMode">
-                <enum>QLineEdit::Normal</enum>
-               </property>
-               <property name="placeholderText">
-                <string>请输入电话...</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </item>
            <item row="0" column="0">
             <layout class="QHBoxLayout" name="horizontalLayout">
              <item>
@@ -205,7 +185,7 @@ background-color: rgba(177,177,170,255);
               </widget>
              </item>
              <item>
-              <widget class="QLineEdit" name="lineEdit">
+              <widget class="QLineEdit" name="username">
                <property name="placeholderText">
                 <string>请输入用户名...</string>
                </property>
@@ -223,7 +203,10 @@ background-color: rgba(177,177,170,255);
               </widget>
              </item>
              <item>
-              <widget class="QLineEdit" name="lineEdit_2">
+              <widget class="QLineEdit" name="userpwd">
+               <property name="text">
+                <string/>
+               </property>
                <property name="echoMode">
                 <enum>QLineEdit::Password</enum>
                </property>
@@ -234,10 +217,34 @@ background-color: rgba(177,177,170,255);
              </item>
             </layout>
            </item>
+           <item row="2" column="0">
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <item>
+              <widget class="QLabel" name="label_3">
+               <property name="text">
+                <string>手机号：</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="userPhone">
+               <property name="text">
+                <string/>
+               </property>
+               <property name="echoMode">
+                <enum>QLineEdit::Password</enum>
+               </property>
+               <property name="placeholderText">
+                <string>请输入手机号...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
            <item row="3" column="0">
-            <widget class="QPushButton" name="pushButton_3">
+            <widget class="QPushButton" name="registerbtn">
              <property name="text">
-              <string>提交</string>
+              <string>确 认</string>
              </property>
             </widget>
            </item>
